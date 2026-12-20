@@ -94,6 +94,9 @@ export const gitHubPushHandler: Handler = async (
     case "DrMint/r-entries.com":
       await $`sh /services/r-entries/deploy.sh`;
       return new Response("OK", { status: 200 });
+    case "DrMint/home-view":
+      await $`sh /services/home-view/deploy.sh`;
+      return new Response("OK", { status: 200 });
     case "DrMint/custom-exporter":
       await $`pm2 restart run_custom_exporter`;
       return new Response("OK", { status: 200 });

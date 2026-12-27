@@ -77,25 +77,19 @@ export const gitHubPushHandler: Handler = async (
 
   switch (repository) {
     case "Accords-Library/keepsake.accords-library.com":
-      await $`docker compose --project-directory /services/accords-library.com/keepsake build --build-arg COMMIT_SHA=${lastCommitId}`;
-      await $`docker compose --project-directory /services/accords-library.com/keepsake down`;
-      await $`docker compose --project-directory /services/accords-library.com/keepsake up -d`;
+      await $`sh ./deploy.sh`.cwd("/services/accords-library.com/keepsake");
       return new Response("OK", { status: 200 });
     case "Accords-Library/memorial.accords-library.com":
-      await $`docker compose --project-directory /services/accords-library.com/memorial build --build-arg COMMIT_SHA=${lastCommitId}`;
-      await $`docker compose --project-directory /services/accords-library.com/memorial down`;
-      await $`docker compose --project-directory /services/accords-library.com/memorial up -d`;
+      await $`sh ./deploy.sh`.cwd("/services/accords-library.com/memorial");
       return new Response("OK", { status: 200 });
     case "DrMint/o3studio.net":
-      await $`docker compose --project-directory /services/o3studio build --build-arg COMMIT_SHA=${lastCommitId}`;
-      await $`docker compose --project-directory /services/o3studio down`;
-      await $`docker compose --project-directory /services/o3studio up -d`;
+      await $`sh ./deploy.sh`.cwd("/services/o3studio");
       return new Response("OK", { status: 200 });
     case "DrMint/r-entries.com":
-      await $`sh /services/r-entries/deploy.sh`;
+      await $`sh ./deploy.sh`.cwd("/services/r-entries");
       return new Response("OK", { status: 200 });
     case "DrMint/home-view":
-      await $`sh /services/home-view/deploy.sh`;
+      await $`sh ./deploy.sh`.cwd("/services/home-view");
       return new Response("OK", { status: 200 });
     case "DrMint/custom-exporter":
       await $`pm2 restart run_custom_exporter`;
